@@ -1,0 +1,296 @@
+/* ----------------------------- */
+/*   STYLE GLOBAL                */
+/* ----------------------------- */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background: #020617;   /* bleu nuit */
+  color: white;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ---- FOND LIGNES ABSTRAITES BLEU CIEL ---- */
+
+body::before {
+  content: "";
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: repeating-linear-gradient(
+      300deg,
+      rgba(0, 170, 255, 0.15) 0px,
+      rgba(0, 170, 255, 0.15) 3px,
+      transparent 3px,
+      transparent 50px
+  );
+  animation: moveLines 30s linear infinite;
+  z-index: -1;
+  opacity: 0.35;
+}
+
+/* Animation des lignes */
+@keyframes moveLines {
+  from { transform: translateY(0); }
+  to { transform: translateY(300px); }
+}
+
+/* ----------------------------- */
+/* HEADER                        */
+/* ----------------------------- */
+
+.header {
+  width: 100%;
+  padding: 20px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 30, 0.55);
+  backdrop-filter: blur(6px);
+  position: fixed;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: #00c8ff;
+}
+
+.nav a {
+  margin-left: 20px;
+  color: white;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+.nav a:hover,
+.nav a.active {
+  background: #00c8ff;
+  color: black;
+}
+
+/* ----------------------------- */
+/* HERO (ACCUEIL)                */
+/* ----------------------------- */
+
+.hero {
+  padding-top: 150px;
+  padding-bottom: 80px;
+  width: 85%;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hero-left {
+  max-width: 50%;
+}
+
+.hero-left h1 {
+  font-size: 45px;
+  margin-bottom: 20px;
+}
+
+.hero-left span {
+  color: #00c8ff;
+}
+
+.hero-left p {
+  line-height: 28px;
+  opacity: 0.9;
+  margin-bottom: 25px;
+}
+
+.btn {
+  background: #00c8ff;
+  padding: 12px 20px;
+  border-radius: 5px;
+  color: black;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: white;
+}
+
+/* ----------------------------- */
+/* PHOTO ANIMÉE                  */
+/* ----------------------------- */
+
+.hero-right {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.avatar {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  border: 4px solid #00c8ff;
+  object-fit: cover;
+  animation: pulseRotate 6s infinite ease-in-out;
+}
+
+@keyframes pulseRotate {
+  0% { transform: scale(1) rotate(0); }
+  50% { transform: scale(1.06) rotate(4deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+/* ----------------------------- */
+/* SECTIONS                      */
+/* ----------------------------- */
+
+.section {
+  width: 80%;
+  margin: 120px auto;
+  text-align: center;
+  background: rgba(0, 0, 40, 0.45);
+  padding: 40px;
+  border-radius: 12px;
+  backdrop-filter: blur(4px);
+}
+
+.section h2 {
+  font-size: 32px;
+  margin-bottom: 30px;
+  color: #00c8ff;
+}
+
+/* ----------------------------- */
+/* SAVOIRS                       */
+/* ----------------------------- */
+
+.box {
+  display: flex;
+  justify-content: space-around;
+  font-size: 18px;
+}
+
+.box p strong {
+  color: #00c8ff;
+}
+
+/* ----------------------------- */
+/* COMPÉTENCES                   */
+/* ----------------------------- */
+
+.skills {
+  width: 70%;
+  margin: auto;
+}
+
+.skill-box {
+  margin-bottom: 25px;
+  text-align: left;
+}
+
+.bar {
+  width: 100%;
+  height: 10px;
+  background: #1b2a44;
+  border-radius: 10px;
+  margin-top: 8px;
+}
+
+.fill {
+  height: 10px;
+  background: #00c8ff;
+  display: block;
+  border-radius: 10px;
+  animation: fillBars 2s ease-out;
+}
+
+.html { width: 50%; }
+.css  { width: 40%; }
+
+@keyframes fillBars {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+/* ----------------------------- */
+/* SITE-WEB                      */
+/* ----------------------------- */
+
+.socials {
+  margin: 15px;
+}
+
+.social {
+  text-decoration: none;
+  padding: 12px 20px;
+  background: #00c8ff;
+  border-radius: 8px;
+  color: black;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.social:hover {
+  background: white;
+}
+
+/* ----------------------------- */
+/* CONTACT                       */
+/* ----------------------------- */
+
+.form {
+  width: 60%;
+  margin: auto;
+  text-align: left;
+}
+
+.form input,
+.form textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 6px;
+  border: none;
+  margin-bottom: 15px;
+}
+
+button {
+  padding: 12px 20px;
+  background: #00c8ff;
+  border: none;
+  border-radius: 6px;
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: white;
+}
+
+/* ----------------------------- */
+/* FOOTER                        */
+/* ----------------------------- */
+
+.footer {
+  padding: 20px;
+  text-align: center;
+  opacity: 0.7;
+  margin-bottom: 20px;
+}
